@@ -1,0 +1,131 @@
+[
+  {
+    "repo": "Thanmayakankanala/CommunityConnect-AI",
+    "status": 200,
+    "url": "https://communityconnect-ai.vercel.app",
+    "final_url": "https://communityconnect-ai.vercel.app",
+    "title": "frontend",
+    "bytes": 458,
+    "ok": true
+  },
+  {
+    "repo": "PRINCE5835/Community-Hero---Hyperlocal-Problem-Solver",
+    "status": 404,
+    "url": "https://community-hero-hyperlocal-problem-s-azure.vercel.app",
+    "ok": false,
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "repo": "Vishwashah1010/UrbanPulse-Hyperlocal-Problem-Solver",
+    "status": 200,
+    "url": "https://urban-pulse-hyperlocal-problem-solv.vercel.app",
+    "final_url": "https://urban-pulse-hyperlocal-problem-solv.vercel.app",
+    "title": "My Google AI Studio App",
+    "bytes": 409,
+    "ok": true
+  },
+  {
+    "repo": "Rushabh-Yadav/community-hero-hyperlocal-problem-solver",
+    "status": 200,
+    "url": "https://community-hero-hyperlocal-problem-s-nine.vercel.app",
+    "final_url": "https://community-hero-hyperlocal-problem-s-nine.vercel.app",
+    "title": "Community Hero \u2013 Hyperlocal Problem Solver",
+    "bytes": 494,
+    "ok": true
+  },
+  {
+    "repo": "Shaurya2607/Community-Hero---Hyperlocal-Problem-Solver",
+    "status": 404,
+    "url": "https://community-hero-hyperlocal-problem-s-eight.vercel.app",
+    "ok": false,
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "repo": "aariz51/Community-Hero---Hyperlocal-Problem-Solver",
+    "status": 200,
+    "url": "https://civicpulse-vibe2ship.web.app",
+    "final_url": "https://civicpulse-vibe2ship.web.app",
+    "title": "CivicPulse \u2014 Report. Verify. Resolve. Together.",
+    "bytes": 776,
+    "ok": true
+  },
+  {
+    "repo": "x-ylux/CiviQ-Hyperlocal-problem-solver",
+    "status": 200,
+    "url": "https://civiq-hyperlocal-problem-solver.vercel.app",
+    "final_url": "https://civiq-hyperlocal-problem-solver.vercel.app",
+    "title": "CiviQ \u2014 Clean Cities, Smart Citizens",
+    "bytes": 854,
+    "ok": true
+  },
+  {
+    "repo": "vatsavayilikhitha/community-hero",
+    "status": 200,
+    "url": "https://future-fs-03.web.app/",
+    "final_url": "https://future-fs-03.web.app/",
+    "title": "Community Hero AI - Smart Civic Assistant",
+    "bytes": 1392,
+    "ok": true
+  },
+  {
+    "repo": "Adarsh73111/community-hero",
+    "status": 200,
+    "url": "https://community-hero-production-ab98.up.railway.app/",
+    "final_url": "https://community-hero-production-ab98.up.railway.app/",
+    "title": "Community Hero India",
+    "bytes": 9050,
+    "ok": true
+  },
+  {
+    "repo": "sonukumar864/CivicHero-AI",
+    "status": 200,
+    "url": "https://civichero-7fb7f.web.app/",
+    "final_url": "https://civichero-7fb7f.web.app/",
+    "title": "CivicHero AI \u2014 Hyperlocal Community Empowerment Platform",
+    "bytes": 1213,
+    "ok": true
+  },
+  {
+    "repo": "Itz-gopi204/Vibe2Ship",
+    "status": 200,
+    "url": "https://vibe2-ship-pearl.vercel.app",
+    "final_url": "https://vibe2-ship-pearl.vercel.app",
+    "title": "Community Hero - Civic AI Co-Pilot",
+    "bytes": 993,
+    "ok": true
+  },
+  {
+    "repo": "Itz-gopi204/Vibe2Ship",
+    "status": 0,
+    "url": "https://vibe2ship.onrender.com",
+    "ok": false,
+    "error": "timeout: The read operation timed out"
+  },
+  {
+    "repo": "anouarboudehbi/anouarboudehbi",
+    "status": 200,
+    "url": "https://qatra.web.app",
+    "final_url": "https://qatra.web.app",
+    "title": "Qatra | \u0642\u0637\u0631\u0629 - \u0627\u0644\u0645\u0646\u0635\u0629 \u0627\u0644\u0648\u0637\u0646\u064a\u0629 \u0627\u0644\u0645\u063a\u0631\u0628\u064a\u0629 \u0644\u0644\u062a\u0628\u0631\u0639 \u0628\u0627\u0644\u062f\u0645",
+    "bytes": 80000,
+    "ok": true
+  },
+  {
+    "repo": "anouarboudehbi/anouarboudehbi",
+    "status": 200,
+    "url": "https://dabaapp.web.app",
+    "final_url": "https://dabaapp.web.app",
+    "title": "DABA APP | \u062a\u0637\u0628\u064a\u0642 \u062f\u0627\u0628\u0627 \u0644\u062a\u0648\u0635\u064a\u0644 \u0627\u0644\u0642\u0631\u0628 \ud83d\udef5\ud83c\uddf2\ud83c\udde6 - \u0623\u0633\u0631\u0639 \u062a\u0648\u0635\u064a\u0644 \u0641\u064a \u0627\u0644\u0645\u063a\u0631\u0628",
+    "bytes": 80000,
+    "ok": true
+  },
+  {
+    "repo": "Sajid-ally/Bharat-Nirman-AI",
+    "status": 200,
+    "url": "https://community-hero-ai-f2872.web.app/login",
+    "final_url": "https://community-hero-ai-f2872.web.app/login",
+    "title": "\ud83c\udfdb\ufe0fBharatNirman AI | Smart Civic Intelligence Platform",
+    "bytes": 505,
+    "ok": true
+  }
+]

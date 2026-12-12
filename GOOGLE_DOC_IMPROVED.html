@@ -1,0 +1,337 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CivicPulse Improved Documentation</title>
+<style>
+body { font-family: Arial, Helvetica, sans-serif; color: #202124; line-height: 1.55; max-width: 980px; margin: 48px auto; padding: 0 32px 80px; background: #fff; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 18px; color: #111827; }
+h2 { font-size: 24px; margin: 34px 0 12px; color: #111827; border-top: 1px solid #e5e7eb; padding-top: 22px; }
+h3 { font-size: 19px; margin: 26px 0 8px; color: #111827; }
+p { margin: 10px 0; }
+a { color: #1a73e8; }
+hr { border: 0; border-top: 1px solid #e5e7eb; margin: 28px 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0 22px; font-size: 14px; }
+th { background: #f3f6fb; color: #111827; font-weight: 700; }
+th, td { border: 1px solid #d9dee8; padding: 8px 10px; vertical-align: top; }
+ul, ol { margin: 10px 0 16px 24px; padding: 0; }
+li { margin: 5px 0; }
+code { background: #f1f3f4; padding: 1px 4px; border-radius: 4px; font-family: Menlo, Consolas, monospace; font-size: 0.92em; }
+pre { background: #f8fafc; border: 1px solid #d9dee8; border-radius: 8px; padding: 14px; white-space: pre-wrap; }
+.diagram { margin: 18px 0 24px; }
+.diagram img { width: 100%; border: 1px solid #d9dee8; border-radius: 10px; }
+.diagram figcaption { color: #5f6368; font-size: 13px; margin-top: 6px; }
+.copy-note { background: #e8f0fe; border: 1px solid #8ab4f8; border-radius: 10px; padding: 12px 14px; margin-bottom: 24px; color: #174ea6; }
+</style>
+</head>
+<body>
+<div class="copy-note"><strong>Copy helper:</strong> open this file in Chrome/Safari, press Command-A, Command-C, then paste into Google Docs. Insert the architecture PNG separately if the image does not paste.</div>
+<h1>CivicPulse - Report. Verify. Resolve. Together.</h1>
+<p><strong>Vibe2Ship Hackathon (CodingNinjas x Google for Developers)</strong></p>
+<p><strong>Problem Statement 2 - Community Hero: Hyperlocal Problem Solver</strong></p>
+<p><strong>Team:</strong> Aariz Rasheed</p>
+<p><strong>Live app:</strong> <a href="https://civicpulse-vibe2ship.web.app">https://civicpulse-vibe2ship.web.app</a></p>
+<p><strong>Demo video:</strong> <a href="https://youtu.be/4MNCGwz2ZZg">https://youtu.be/4MNCGwz2ZZg</a></p>
+<p><strong>GitHub repository:</strong> <a href="https://github.com/aariz51/Community-Hero---Hyperlocal-Problem-Solver">https://github.com/aariz51/Community-Hero---Hyperlocal-Problem-Solver</a></p>
+<hr>
+<h2>1. Executive Summary</h2>
+<p>CivicPulse is an AI-powered civic issue reporting platform that turns one citizen photo into a verified, routed, and trackable municipal report.</p>
+<p>Instead of asking citizens to identify the department, write a complaint, judge severity, or check if someone already reported the same problem, CivicPulse runs a six-tool Gemini-powered Civic Agent:</p>
+<ol>
+<li>It inspects the photo and rejects non-civic spam.</li>
+<li>It categorizes the issue and rates severity.</li>
+<li>It captures and reverse-geocodes location.</li>
+<li>It detects nearby duplicate reports.</li>
+<li>It routes the issue to the right department with an SLA.</li>
+<li>It drafts the official complaint and predicts escalation risk.</li>
+</ol>
+<p>The platform then closes the loop with before/after AI verification: when someone claims a fix is complete, Gemini Vision compares the original issue photo with the after-photo before the status becomes <strong>Verified Fixed</strong>.</p>
+<p>The result is not just a complaint form. CivicPulse is a complete report-to-resolution workflow for citizens, communities, and local authorities.</p>
+<hr>
+<h2>2. Problem Statement</h2>
+<p>Local civic issues are common, but the reporting loop is broken.</p>
+<p>Citizens often see potholes, water leaks, broken streetlights, garbage, drainage issues, or fallen trees, but they do not know which department owns the issue, what details to include, or whether someone else already reported it. Municipal teams receive unstructured reports, duplicate complaints, inconsistent severity labels, and little trustworthy evidence that a marked fix was actually completed.</p>
+<p>This creates four failures:</p>
+<table><thead><tr><th>Failure</th><th>What happens today</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>High reporting friction</td><td>Citizens must write descriptions, choose categories, and identify departments manually.</td><td>Many issues are never reported.</td></tr>
+<tr><td>Duplicate reports</td><td>Multiple citizens report the same issue separately.</td><td>Authorities waste time triaging repeated complaints.</td></tr>
+<tr><td>Poor prioritization</td><td>Reports arrive without consistent severity, location, or risk signals.</td><td>Dangerous issues may wait behind lower-impact ones.</td></tr>
+<tr><td>Weak closure</td><td>Issues can be marked resolved without independent verification.</td><td>The same problems reappear, and trust drops.</td></tr>
+</tbody></table>
+<p>CivicPulse addresses these failures by making reporting photo-first, AI-assisted, duplicate-aware, department-routed, and community-verified.</p>
+<hr>
+<h2>3. Solution Overview</h2>
+<p>CivicPulse provides three connected experiences:</p>
+<ol>
+<li><strong>Citizen reporting:</strong> a citizen signs in with Google, uploads or captures a photo, and runs the Civic Agent. The agent prepares a complete report from the image and location.</li>
+<li><strong>Community visibility:</strong> reports appear on a live Google Map with category filters, status filters, and heatmap-style hotspots.</li>
+<li><strong>Authority workflow:</strong> officials can view a dashboard, triage by severity and escalation risk, move issues through the status lifecycle, and require AI before/after verification before final closure.</li>
+</ol>
+<p>The lifecycle is:</p>
+<pre><code>Reported -&gt; Acknowledged -&gt; In Progress -&gt; Resolved -&gt; Verified Fixed</code></pre>
+<p>The final status is intentionally not just &quot;Resolved.&quot; CivicPulse requires evidence that the fix happened.</p>
+<hr>
+<h2>4. Key Features</h2>
+<table><thead><tr><th>Feature</th><th>Description</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Photo-first reporting</td><td>A citizen submits a photo; the agent extracts the report details.</td><td>Reduces reporting friction.</td></tr>
+<tr><td>Gemini Vision validation</td><td>The image is checked for genuine civic relevance before submission.</td><td>Reduces spam and irrelevant reports.</td></tr>
+<tr><td>Structured AI output</td><td>Gemini returns category, severity, description, confidence, and verification data as JSON.</td><td>Keeps the UI and database consistent.</td></tr>
+<tr><td>Location and reverse geocoding</td><td>Browser GPS is converted into a readable address.</td><td>Authorities see a usable location, not only coordinates.</td></tr>
+<tr><td>Duplicate detection</td><td>Same-category open reports within 60 meters are treated as duplicates and become verifications/upvotes.</td><td>Keeps the municipal queue clean.</td></tr>
+<tr><td>Department routing</td><td>Each category maps to a responsible department and SLA.</td><td>Converts a citizen report into an actionable workflow item.</td></tr>
+<tr><td>Complaint drafting</td><td>Gemini drafts a respectful official complaint signed with the user&#x27;s Google account name.</td><td>Helps any citizen file a usable complaint.</td></tr>
+<tr><td>Escalation prediction</td><td>Gemini estimates risk from 0-100 and explains why the issue may worsen.</td><td>Helps authorities prioritize harm, not just timestamp.</td></tr>
+<tr><td>Live issue map</td><td>Google Maps shows category-colored report markers and a heatmap toggle.</td><td>Makes community problems visible.</td></tr>
+<tr><td>Authority dashboard</td><td>Dashboard shows totals, open reports, resolution rate, verified fixes, triage queue, categories, and hotspots.</td><td>Supports operational decision-making.</td></tr>
+<tr><td>AI fix verification</td><td>Gemini compares before/after photos before final closure.</td><td>Prevents false resolution.</td></tr>
+<tr><td>Ask CivicPulse</td><td>A Gemini function-calling assistant answers questions about reports, stats, and can open the report flow.</td><td>Adds conversational and voice access.</td></tr>
+<tr><td>Gamification</td><td>Citizens earn points and badges for reporting and verifying.</td><td>Encourages repeated community participation.</td></tr>
+</tbody></table>
+<hr>
+<h2>5. User Flow</h2>
+<ol>
+<li>The citizen opens CivicPulse and signs in with Google.</li>
+<li>The citizen taps <strong>Report</strong> and takes or uploads a photo of a civic issue.</li>
+<li>CivicPulse explains why location is needed and asks for GPS permission.</li>
+<li>The six-tool Civic Agent runs on screen:</li>
+</ol>
+<ul>
+<li>Perceive</li>
+<li>Locate</li>
+<li>Dedupe</li>
+<li>Route</li>
+<li>Draft</li>
+<li>Predict</li>
+</ul>
+<ol>
+<li>The user reviews the generated category, severity, description, address, routed department, SLA, risk explanation, and complaint letter.</li>
+<li>If a nearby duplicate exists, the user is prompted to verify/upvote the existing report instead of creating another one.</li>
+<li>If it is new, the user submits the report.</li>
+<li>The report appears in Firestore, the live map, the user&#x27;s reports, and the authority dashboard.</li>
+<li>An authority or resolver advances the status through the workflow.</li>
+<li>When a fix is claimed, a citizen uploads an after-photo.</li>
+<li>Gemini Vision compares before and after photos.</li>
+<li>Only a genuine fix becomes <strong>Verified Fixed</strong>.</li>
+</ol>
+<hr>
+<h2>6. AI Workflow</h2>
+<p>The core of CivicPulse is a six-tool Civic Agent built around Gemini 2.5 Flash and deterministic app tools.</p>
+<table><thead><tr><th>Step</th><th>Tool</th><th>Input</th><th>Output</th><th>Implementation detail</th></tr></thead><tbody>
+<tr><td>1</td><td>Perceive</td><td>Uploaded image</td><td><code>isCivicIssue</code>, <code>isGenuine</code>, category, severity, description, confidence</td><td><code>/api/classify</code> calls Gemini 2.5 Flash Vision with a structured JSON schema.</td></tr>
+<tr><td>2</td><td>Locate</td><td>Browser GPS coordinates</td><td>Human-readable address</td><td><code>/api/geocode</code> reverse-geocodes latitude/longitude.</td></tr>
+<tr><td>3</td><td>Dedupe</td><td>Current report category and coordinates</td><td>Existing report or no duplicate</td><td>Same category, open status, within 60 meters.</td></tr>
+<tr><td>4</td><td>Route</td><td>Category</td><td>Department and SLA</td><td>Local routing table maps categories to departments.</td></tr>
+<tr><td>5</td><td>Draft</td><td>Report fields and reporter name</td><td>Formal complaint letter</td><td><code>/api/draft</code> uses Gemini 2.5 Flash.</td></tr>
+<tr><td>6</td><td>Predict</td><td>Category, severity, address, description</td><td><code>willWorsen</code>, <code>riskScore</code>, <code>reason</code></td><td><code>/api/predict</code> uses Gemini reasoning with structured JSON.</td></tr>
+</tbody></table>
+<p>Additional AI capabilities:</p>
+<table><thead><tr><th>Capability</th><th>Description</th></tr></thead><tbody>
+<tr><td>Fix verification</td><td><code>/api/verify</code> sends before/after photos to Gemini Vision and returns <code>resolved</code>, <code>confidence</code>, and <code>note</code>.</td></tr>
+<tr><td>Conversational assistant</td><td><code>/api/agent</code> uses Gemini function calling with <code>find_issues</code>, <code>get_stats</code>, and <code>start_report</code>.</td></tr>
+<tr><td>Voice interface</td><td>Browser speech recognition captures questions; speech synthesis reads responses.</td></tr>
+</tbody></table>
+<p>This is agentic because the app does not only ask Gemini for text. It orchestrates multiple tools, validates outputs, acts on tool results, changes the UI path for duplicates, writes to Firestore, and uses function calling to answer questions from live report data.</p>
+<hr>
+<h2>7. System Architecture</h2>
+<figure class="diagram"><img src="docs/civicpulse-architecture.png" alt="CivicPulse architecture diagram"><figcaption>CivicPulse architecture diagram generated from the implemented codebase.</figcaption></figure>
+<h3>Architecture summary</h3>
+<p>The frontend is a React + Vite single-page app deployed on Firebase Hosting. Firebase Hosting rewrites <code>/api/**</code> requests to a Firebase Functions v2 HTTPS function. Functions v2 runs on Cloud Run infrastructure, so the backend is server-side, scalable, and keeps <code>GEMINI_API_KEY</code> out of the browser.</p>
+<p>Cloud Firestore stores realtime report and user data. The live map, report detail pages, dashboard, and assistant all subscribe to the same report data, so updates appear immediately across the app.</p>
+<hr>
+<h2>8. Technical Stack</h2>
+<table><thead><tr><th>Layer</th><th>Technology</th></tr></thead><tbody>
+<tr><td>Frontend</td><td>React 18, Vite, React Router</td></tr>
+<tr><td>AI SDK</td><td><code>@google/genai</code></td></tr>
+<tr><td>AI model</td><td>Gemini 2.5 Flash</td></tr>
+<tr><td>Backend</td><td>Node.js, Express, Firebase Functions v2 HTTPS</td></tr>
+<tr><td>Hosting</td><td>Firebase Hosting</td></tr>
+<tr><td>Database</td><td>Cloud Firestore</td></tr>
+<tr><td>Authentication</td><td>Firebase Authentication with Google provider</td></tr>
+<tr><td>Maps</td><td>Google Maps JavaScript API, Google Geocoding API</td></tr>
+<tr><td>Media handling</td><td>Browser FileReader + canvas compression to JPEG</td></tr>
+<tr><td>Realtime updates</td><td>Firestore <code>onSnapshot</code> subscriptions</td></tr>
+</tbody></table>
+<hr>
+<h2>9. API Design</h2>
+<table><thead><tr><th>Endpoint</th><th>Method</th><th>Purpose</th><th>Main response</th></tr></thead><tbody>
+<tr><td><code>/api/classify</code></td><td>POST</td><td>Analyze an uploaded image and classify civic issue validity, type, severity, and description.</td><td><code>isCivicIssue</code>, <code>isGenuine</code>, <code>category</code>, <code>severity</code>, <code>description</code>, <code>confidence</code></td></tr>
+<tr><td><code>/api/draft</code></td><td>POST</td><td>Draft a formal municipal complaint letter.</td><td><code>letter</code></td></tr>
+<tr><td><code>/api/predict</code></td><td>POST</td><td>Predict escalation risk and explain why the issue may worsen.</td><td><code>willWorsen</code>, <code>riskScore</code>, <code>reason</code></td></tr>
+<tr><td><code>/api/verify</code></td><td>POST</td><td>Compare before/after photos and decide whether the issue is genuinely fixed.</td><td><code>resolved</code>, <code>confidence</code>, <code>note</code></td></tr>
+<tr><td><code>/api/geocode</code></td><td>GET</td><td>Convert latitude/longitude into a readable address.</td><td><code>address</code></td></tr>
+<tr><td><code>/api/agent</code></td><td>POST</td><td>Run the conversational CivicPulse assistant with function calling.</td><td><code>reply</code>, optional <code>action</code></td></tr>
+</tbody></table>
+<p>All Gemini calls are made server-side. The browser never receives the Gemini API key.</p>
+<hr>
+<h2>10. Database Design</h2>
+<h3><code>reports</code> collection</h3>
+<table><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>userId</code>, <code>userName</code></td><td>Reporter identity from Firebase Auth.</td></tr>
+<tr><td><code>photoUrl</code></td><td>Compressed before-photo data URL for the prototype.</td></tr>
+<tr><td><code>category</code></td><td>Civic category such as Pothole, Streetlight, Drainage, or Garbage/Waste.</td></tr>
+<tr><td><code>severity</code></td><td>Low, Medium, High, or Critical.</td></tr>
+<tr><td><code>description</code></td><td>Gemini-generated actionable description.</td></tr>
+<tr><td><code>confidence</code></td><td>Gemini classification confidence.</td></tr>
+<tr><td><code>address</code></td><td>Human-readable location.</td></tr>
+<tr><td><code>geo</code></td><td>Latitude/longitude used for map display and duplicate detection.</td></tr>
+<tr><td><code>department</code></td><td>Routed municipal department.</td></tr>
+<tr><td><code>sla</code></td><td>Expected response SLA in days.</td></tr>
+<tr><td><code>complaintLetter</code></td><td>AI-drafted formal complaint.</td></tr>
+<tr><td><code>escalationRisk</code></td><td>0-100 risk score.</td></tr>
+<tr><td><code>escalationReason</code></td><td>Gemini explanation for risk score.</td></tr>
+<tr><td><code>status</code></td><td>Current lifecycle status.</td></tr>
+<tr><td><code>votes</code>, <code>voterIds</code></td><td>Community verification/upvote data.</td></tr>
+<tr><td><code>duplicateOf</code></td><td>Placeholder for duplicate linkage.</td></tr>
+<tr><td><code>statusHistory</code></td><td>Timeline of report status changes.</td></tr>
+<tr><td><code>afterPhotoUrl</code></td><td>Claimed fix photo.</td></tr>
+<tr><td><code>verifyNote</code>, <code>verifyConfidence</code></td><td>Gemini fix-verification result.</td></tr>
+<tr><td><code>createdAt</code></td><td>Firestore server timestamp.</td></tr>
+</tbody></table>
+<h3><code>users</code> collection</h3>
+<table><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>name</code>, <code>email</code>, <code>photoURL</code></td><td>Google profile data.</td></tr>
+<tr><td><code>points</code></td><td>Gamification points.</td></tr>
+<tr><td><code>badges</code></td><td>Earned civic badges.</td></tr>
+<tr><td><code>reportCount</code></td><td>Number of submitted reports.</td></tr>
+</tbody></table>
+<hr>
+<h2>11. Google Technologies Used</h2>
+<table><thead><tr><th>Google technology</th><th>How CivicPulse uses it</th></tr></thead><tbody>
+<tr><td>Gemini 2.5 Flash</td><td>Image classification, structured JSON, complaint drafting, escalation prediction, before/after verification, and function-calling assistant.</td></tr>
+<tr><td>Google Maps JavaScript API</td><td>Interactive live issue map with category markers.</td></tr>
+<tr><td>Google Geocoding API</td><td>Converts GPS coordinates into readable addresses through a server-side endpoint.</td></tr>
+<tr><td>Firebase Authentication</td><td>Google Sign-In and reporter identity.</td></tr>
+<tr><td>Cloud Firestore</td><td>Realtime database for reports, users, votes, statuses, and dashboard data.</td></tr>
+<tr><td>Firebase Hosting</td><td>Public deployment of the React app.</td></tr>
+<tr><td>Firebase Functions v2 / Cloud Run infrastructure</td><td>Secure <code>/api/**</code> backend for Gemini and geocoding requests.</td></tr>
+<tr><td>Google AI Studio</td><td>Prompt prototyping during development.</td></tr>
+</tbody></table>
+<hr>
+<h2>12. Security, Privacy, And Abuse Prevention</h2>
+<p>Security and privacy are central because CivicPulse handles photos, names, and precise locations.</p>
+<p>Current safeguards:</p>
+<ol>
+<li>Gemini API calls happen server-side through <code>/api/**</code>; the Gemini key is never exposed to the browser.</li>
+<li>Google Sign-In is required to create reports, vote, and update reports.</li>
+<li>The app shows a location rationale before requesting GPS permission.</li>
+<li>Uploaded images are compressed client-side before API calls and storage.</li>
+<li>Gemini Vision rejects selfies, memes, indoor photos, and unrelated images before submission.</li>
+<li>Duplicate detection converts repeat reports into verifications/upvotes instead of noisy new records.</li>
+</ol>
+<p>Prototype trade-off:</p>
+<p>The current Firestore rules allow public reads and authenticated writes/updates for hackathon demo speed. For production, this should become role-based access control:</p>
+<table><thead><tr><th>Role</th><th>Permissions</th></tr></thead><tbody>
+<tr><td>Citizen</td><td>Create reports, verify/upvote, upload after-photo evidence.</td></tr>
+<tr><td>Authority</td><td>Update status, assign department, mark work in progress/resolved.</td></tr>
+<tr><td>Admin</td><td>Manage departments, SLAs, moderation, and abuse handling.</td></tr>
+</tbody></table>
+<p>Production hardening would also move images to Firebase Storage or Cloud Storage, add moderation queues for low-confidence AI results, restrict status transitions, and implement audit logs.</p>
+<hr>
+<h2>13. Product Design</h2>
+<p>CivicPulse is designed around low-friction civic participation:</p>
+<ol>
+<li><strong>Photo-first:</strong> the user does not begin with a long form.</li>
+<li><strong>Transparent AI:</strong> the six agent steps animate on screen so users can see what the system is doing.</li>
+<li><strong>Editable results:</strong> users can correct category, severity, and address before submission.</li>
+<li><strong>Map-first visibility:</strong> the community can see issues spatially instead of reading a list.</li>
+<li><strong>Operational dashboard:</strong> authorities get a triage queue sorted by severity and escalation risk.</li>
+<li><strong>Closure evidence:</strong> the final status requires a before/after verification check.</li>
+<li><strong>Voice/chat access:</strong> Ask CivicPulse supports users who prefer natural language.</li>
+</ol>
+<h3>Screenshots to include before final submission</h3>
+<p>Add the following screenshots to the final Google Doc:</p>
+<ol>
+<li>Landing page or app home with CivicPulse branding.</li>
+<li>Report screen with uploaded civic issue photo.</li>
+<li>Live six-step agent pipeline running.</li>
+<li>Duplicate detection prompt.</li>
+<li>Live issue map with markers and heatmap.</li>
+<li>Authority dashboard with triage queue and stats.</li>
+<li>Issue detail page showing before/after AI verification.</li>
+<li>Ask CivicPulse conversational assistant.</li>
+</ol>
+<hr>
+<h2>14. Business And Impact</h2>
+<h3>Target users</h3>
+<table><thead><tr><th>User</th><th>Need</th></tr></thead><tbody>
+<tr><td>Citizens</td><td>Fast, simple reporting with visible follow-up.</td></tr>
+<tr><td>Municipal teams</td><td>Clean, deduplicated, prioritized issue queues.</td></tr>
+<tr><td>Resident welfare associations and campuses</td><td>Lightweight local operations tracking.</td></tr>
+<tr><td>Civic volunteers</td><td>Better transparency and evidence for community action.</td></tr>
+</tbody></table>
+<h3>Impact</h3>
+<p>CivicPulse can reduce reporting friction, improve municipal triage quality, reduce duplicate complaints, and increase trust by requiring evidence before final closure.</p>
+<p>Impact metrics to track:</p>
+<ol>
+<li>Number of reports submitted.</li>
+<li>Duplicate reports prevented.</li>
+<li>Average time from reported to resolved.</li>
+<li>Percentage of fixes verified by AI.</li>
+<li>Escalation-risk reduction over time.</li>
+<li>Department SLA compliance.</li>
+<li>Citizen participation and repeat reporting.</li>
+</ol>
+<h3>Startup potential</h3>
+<p>CivicPulse could begin as a community/campus/RWA reporting system, then expand into municipal pilots. The wedge is not only complaint collection; it is verified closure, routing, and prioritization.</p>
+<hr>
+<h2>15. Challenges Faced</h2>
+<ol>
+<li><strong>Keeping AI output structured:</strong> Gemini responses needed JSON schemas so the UI could reliably consume classification, prediction, and verification results.</li>
+<li><strong>Balancing automation with user control:</strong> the agent generates report data, but users can still edit category, severity, and address before submission.</li>
+<li><strong>Avoiding duplicate reports:</strong> the product needed geospatial logic so community energy becomes verification, not noise.</li>
+<li><strong>Protecting API keys:</strong> Gemini requests had to move server-side through Firebase Functions v2.</li>
+<li><strong>Making &quot;resolved&quot; trustworthy:</strong> a status button alone is not enough, so before/after image verification became part of the workflow.</li>
+</ol>
+<hr>
+<h2>16. Trade-offs And Limitations</h2>
+<table><thead><tr><th>Trade-off</th><th>Current choice</th><th>Production improvement</th></tr></thead><tbody>
+<tr><td>Image storage</td><td>Compressed image data URL in Firestore for prototype speed.</td><td>Use Cloud Storage with signed URLs and retention policies.</td></tr>
+<tr><td>Permissions</td><td>Authenticated users can update reports in prototype.</td><td>Add authority roles and strict status-transition rules.</td></tr>
+<tr><td>Duplicate radius</td><td>Same category within 60 meters.</td><td>Add image similarity, road segment matching, and manual merge controls.</td></tr>
+<tr><td>AI verification</td><td>Gemini before/after comparison.</td><td>Add confidence thresholds, human review for uncertain cases, and audit trails.</td></tr>
+<tr><td>Analytics</td><td>Client-side dashboard aggregation.</td><td>Move large-scale analytics to Cloud Functions, BigQuery, or scheduled jobs.</td></tr>
+<tr><td>Municipal integration</td><td>In-app routing table.</td><td>Integrate with official ticketing systems and department APIs.</td></tr>
+</tbody></table>
+<hr>
+<h2>17. Lessons Learned</h2>
+<ol>
+<li>Civic reporting is not solved by a form; the hard part is the full loop from evidence to verified closure.</li>
+<li>AI is most useful here when paired with deterministic tools: maps, geolocation, dedupe logic, routing tables, and Firestore state.</li>
+<li>Showing the agent pipeline builds user trust because users can see each step complete.</li>
+<li>Structured JSON makes Gemini outputs safer for production UI flows.</li>
+<li>Community verification can convert citizens from complaint submitters into quality-control participants.</li>
+</ol>
+<hr>
+<h2>18. Future Scope</h2>
+<ol>
+<li>Role-based authority accounts and admin dashboards.</li>
+<li>Firebase Storage or Cloud Storage for production image handling.</li>
+<li>Push/email/WhatsApp notifications for status changes.</li>
+<li>Multilingual complaint drafting and assistant responses.</li>
+<li>Integration with municipal ticketing APIs.</li>
+<li>BigQuery analytics for city-level hotspot trends.</li>
+<li>Vertex AI evaluation pipeline for model-quality monitoring.</li>
+<li>Image similarity for stronger duplicate detection.</li>
+<li>Offline-first reporting for low-connectivity areas.</li>
+<li>Ward-level SLA reports and public accountability dashboards.</li>
+</ol>
+<hr>
+<h2>19. References</h2>
+<ol>
+<li>Live app: <a href="https://civicpulse-vibe2ship.web.app">https://civicpulse-vibe2ship.web.app</a></li>
+<li>Demo video: <a href="https://youtu.be/4MNCGwz2ZZg">https://youtu.be/4MNCGwz2ZZg</a></li>
+<li>GitHub repository: <a href="https://github.com/aariz51/Community-Hero---Hyperlocal-Problem-Solver">https://github.com/aariz51/Community-Hero---Hyperlocal-Problem-Solver</a></li>
+<li>Gemini API: <a href="https://ai.google.dev/gemini-api/docs">https://ai.google.dev/gemini-api/docs</a></li>
+<li>Firebase Authentication: <a href="https://firebase.google.com/docs/auth">https://firebase.google.com/docs/auth</a></li>
+<li>Cloud Firestore: <a href="https://firebase.google.com/docs/firestore">https://firebase.google.com/docs/firestore</a></li>
+<li>Firebase Hosting: <a href="https://firebase.google.com/docs/hosting">https://firebase.google.com/docs/hosting</a></li>
+<li>Google Maps JavaScript API: <a href="https://developers.google.com/maps/documentation/javascript">https://developers.google.com/maps/documentation/javascript</a></li>
+<li>Google Geocoding API: <a href="https://developers.google.com/maps/documentation/geocoding">https://developers.google.com/maps/documentation/geocoding</a></li>
+</ol>
+<hr>
+<h2>20. Conclusion</h2>
+<p>CivicPulse is a practical, Google-native approach to the civic reporting problem. It uses Gemini not as a generic chatbot, but as part of a multi-step civic workflow: perceive, locate, deduplicate, route, draft, predict, and verify.</p>
+<p>The strongest idea is the verified closure loop. By requiring before/after AI verification, CivicPulse addresses the trust gap that many reporting systems leave unresolved. Citizens get a low-friction way to report issues, authorities get cleaner and better-prioritized data, and communities get visible proof that local problems are actually fixed.</p>
+<p>CivicPulse deserves finals consideration because it combines a real civic pain point, strong Google technology integration, a working end-to-end product, and an AI workflow that directly improves reporting quality, prioritization, and accountability.</p>
+</body>
+</html>
